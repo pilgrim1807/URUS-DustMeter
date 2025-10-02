@@ -1,0 +1,8 @@
+Package: urus-dustmeter
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: URUS Team <info@urus.city>
+Description: URUS DustMeter — мониторинг PM2.5, PM10, влажности и температуры
+

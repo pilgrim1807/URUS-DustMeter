@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+
+<head>
+  <!-- Базовая конфигурация -->
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <meta name="HandheldFriendly" content="true" />
+
+  <!-- Заголовок -->
+  <title>URUS DustMeter</title>
+
+  <!-- SEO -->
+  <meta name="description"
+    content="URUS DustMeter — мониторинг PM2.5, PM10, влажности и температуры в реальном времени.">
+  <meta name="keywords"
+    content="URUS, DustMeter, PM2.5, PM10, воздух, пыль, датчики, мониторинг, качество воздуха, экология, сенсоры, IoT">
+  <meta name="author" content="URUS Team">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://urus.city/dustmeter">
+
+  <!-- Progressive Web App -->
+  <meta name="theme-color" content="#355e54">
+  <meta name="background-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="URUS DustMeter">
+
+  <!-- Windows -->
+  <meta name="application-name" content="URUS DustMeter">
+  <meta name="msapplication-TileColor" content="#355e54">
+  <meta name="msapplication-TileImage" content="icons/icon-144.png">
+  <meta name="msapplication-config" content="browserconfig.xml">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="URUS DustMeter">
+  <meta property="og:description" content="Мониторинг PM2.5, PM10, влажности и температуры в реальном времени.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://urus.city/dustmeter">
+  <meta property="og:image" content="icons/icon-512.png">
+  <meta property="og:image:alt" content="Логотип URUS DustMeter">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="URUS DustMeter">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="URUS DustMeter">
+  <meta name="twitter:description" content="Мониторинг PM2.5, PM10, влажности и температуры.">
+  <meta name="twitter:image" content="icons/icon-512.png">
+  <meta name="twitter:image:alt" content="Логотип URUS DustMeter">
+  <meta name="twitter:creator" content="@urus">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/icon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/icon-48.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/icon-64.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/icons/icon-128.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="assets/icons/icon-144.png">
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/icons/icon-256.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+
+  <!-- Apple -->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
+
+  <!-- Manifest for PWA -->
+  <link rel="manifest" href="assets/manifest.json">
+  <meta name="theme-color" content="#0f172a">
+
+
+  <!-- Безопасность -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';
+                 img-src 'self' data: https:;
+                 style-src 'self' 'unsafe-inline';
+                 script-src 'self' https://cdn.jsdelivr.net;
+                 connect-src 'self' https:;
+                 font-src 'self' https:;
+                 frame-ancestors 'none';
+                 base-uri 'self';
+                 form-action 'self';">
+  <meta name="referrer" content="no-referrer-when-downgrade">
+  <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
+
+  <!-- Performance -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <link rel="preload" href="css/app.css" as="style">
+  <link rel="preload" href="js/app.js" as="script">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body>
+  <main class="main">
+    <header class="header">
+      <div class="header-wrapper">
+        <!-- Логотип -->
+        <div class="header-logo">
+          <img src="img/logo.png" alt="URUS Logo" class="logo">
+        </div>
+        <!-- Кнопка выхода -->
+        <div class="header-exit">
+          <button id="shutdownBtn" class="exit-button" title="Завершить работу">⏻</button>
+        </div>
+      </div>
+
+      <!-- Меню -->
+      <nav class="header-menu">
+        <a class="header-menu__item" href="#" data-menu="measurements">Показания</a>
+        <a class="header-menu__item" href="#" data-menu="other">Параметры</a>
+        <a class="header-menu__item" href="#" data-menu="charts">Графики</a>
+      </nav>
+    </header>
+
+    <!-- Секции -->
+    <div class="section">
+      <div class="error" id="error"></div>
+      <div class="measurements-block" id="measurements" data-menu-element="measurements"></div>
+      <div class="measurements-block" id="other" data-menu-element="other"></div>
+      <div class="measurements-block" id="charts" data-menu-element="charts">
+        <canvas id="pmChart" width="600" height="300"></canvas>
+      </div>
+
+      <div class="soft-info" id="info">
+        <div class="soft-item"><span class="soft-name">Модель устройства</span><span class="soft-value"
+            id="model">n/a</span></div>
+        <div class="soft-item"><span class="soft-name">Время последнего опроса</span><span class="soft-value"
+            id="poll_time">—</span></div>
+        <div class="soft-item"><span class="soft-name">Статус данных</span><span class="soft-value"
+            id="status">n/a</span></div>
+        <div class="soft-item"><span class="soft-name">Версия ПО</span><span class="soft-value" id="version">—</span>
+        </div>
+        <div class="soft-item"><span class="soft-name">Наименование ПО</span><span class="soft-value"
+            id="software">—</span></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/app.js" defer></script>
+</body>
+
+</html>

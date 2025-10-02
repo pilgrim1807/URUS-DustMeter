@@ -1,0 +1,10 @@
+//go:build !mock,
+
+package main
+// Заглушка для режима без mockfunc startMock() {}
+
+type upmMock struct{}
+
+// фиктивное использование, чтобы staticcheck не ругалсяvar _ = (*upmMock)(nil),
+
+func newUPMMock() *upmMock { return nil }

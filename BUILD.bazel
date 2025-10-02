@@ -1,0 +1,133 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+load("//common/bazel/rules/release_artefacts:gcs.bzl", "gcs_upload")
+
+go_library(
+    name = "uruspmui_lib",
+    srcs = [
+        "main.go",
+        "mock.go",
+    ],
+    embedsrcs = [
+        "assets/app.js",
+        "assets/app.css",
+        "assets/index.html",
+    ],
+    importpath = "urus.city/projects/hardware/cmd/tools/uruspmui",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//projects/hardware/common/adapters/serial",
+        "//projects/hardware/engine/data",
+        "//projects/hardware/engine/source",
+        "//projects/hardware/sensors/modbus",
+        "//projects/hardware/sensors/urus/uruspm",
+        "@com_github_labstack_echo_v4//:echo",
+        "@com_github_pkg_browser//:browser",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_sirupsen_logrus//:logrus",
+        "@st_bug_go_serial//:serial",
+    ],
+)
+
+go_binary(
+    name = "uruspmui",
+    embed = [":uruspmui_lib"],
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+# crossplatform builds
+
+go_binary(
+    name = "uruspmui_darwin_amd64",
+    embed = [":uruspmui_lib"],
+    goarch = "amd64",
+    goos = "darwin",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+gcs_upload(
+    name = "publish_uruspmui_darwin_amd64",
+    src = ":uruspmui_darwin_amd64",
+    create_sha256_file = True,
+    destination = "s3://ecomon2-tools-assets/uruspmui/{COMMIT_COUNTER}/uruspmui_darwin_amd64",
+    recheck = True,
+)
+
+go_binary(
+    name = "uruspmui_darwin_arm64",
+    embed = [":uruspmui_lib"],
+    goarch = "arm64",
+    goos = "darwin",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+gcs_upload(
+    name = "publish_uruspmui_darwin_arm64",
+    src = ":uruspmui_darwin_arm64",
+    create_sha256_file = True,
+    destination = "s3://ecomon2-tools-assets/uruspmui/{COMMIT_COUNTER}/uruspmui_darwin_arm64",
+    recheck = True,
+)
+
+go_binary(
+    name = "uruspmui_linux_amd64",
+    embed = [":uruspmui_lib"],
+    goarch = "amd64",
+    goos = "linux",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+gcs_upload(
+    name = "publish_uruspmui_linux_amd64",
+    src = ":uruspmui_linux_amd64",
+    create_sha256_file = True,
+    destination = "s3://ecomon2-tools-assets/uruspmui/{COMMIT_COUNTER}/uruspmui_linux_amd64",
+    recheck = True,
+)
+
+go_binary(
+    name = "uruspmui_windows_amd64",
+    embed = [":uruspmui_lib"],
+    goarch = "amd64",
+    goos = "windows",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+gcs_upload(
+    name = "publish_uruspmui_windows_amd64",
+    src = ":uruspmui_windows_amd64",
+    create_sha256_file = True,
+    destination = "s3://ecomon2-tools-assets/uruspmui/{COMMIT_COUNTER}/uruspmui_windows_amd64.exe",
+    recheck = True,
+)
+
+go_binary(
+    name = "uruspmui_windows_386",
+    embed = [":uruspmui_lib"],
+    goarch = "386",
+    goos = "windows",
+    pure = "on",
+    static = "on",
+    visibility = ["//visibility:public"],
+    x_defs = {"main.Version": "{COMMIT_COUNTER}"},
+)
+
+gcs_upload(
+    name = "publish_uruspmui_windows_386",
+    src = ":uruspmui_windows_386",
+    create_sha256_file = True,
+    destination = "s3://ecomon2-tools-assets/uruspmui/{COMMIT_COUNTER}/uruspmui_windows_386.exe",
+    recheck = True,
+)

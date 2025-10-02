@@ -1,0 +1,305 @@
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+body,
+a {
+    margin: 0;
+    text-decoration: none;
+}
+
+.main {
+    box-sizing: border-box;
+    min-height: 100vh;
+    background: linear-gradient(180deg, rgba(1, 82, 57, .03), rgba(1, 82, 57, .04) 99.14%, rgba(1, 82, 57, .04) 0);
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.header {
+    width: 100%;
+    padding: 20px;
+    background: #eef5f3;
+    position: relative;
+}
+
+
+.header-menu__item {
+    color: #355e54;
+    font-size: 1.1em;
+}
+
+.header-menu__item:active {
+    color: #355e54;
+}
+
+.header-menu__item:hover {
+    color: #5e7b74;
+}
+
+.header-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+}
+
+/* меню в шапке*/
+
+.header-menu {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 8px;
+}
+
+.header-logo img {
+    height: 40px;
+    display: block;
+    margin: 0 auto;
+}
+
+.section {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: 40px;
+    gap: 44px;
+}
+
+/* Ошибка данных */
+
+.error {
+    width: 560px;
+    font-size: 16px;
+    padding: 16px;
+    background: rgb(229, 198, 198);
+    border: 1px solid rgb(224, 68, 68);
+    border-radius: 16px;
+    box-sizing: border-box;
+    display: none;
+}
+
+.error.visible {
+    display: block;
+}
+
+.measurements-block {
+    flex-direction: column;
+    width: 560px;
+    gap: 20px;
+    display: none;
+}
+
+.measurements-block.visible {
+    display: flex;
+}
+
+.widget {
+    padding: 16px;
+    border-radius: 15px;
+    background: linear-gradient(180deg, rgba(1, 82, 57, .03), rgba(1, 82, 57, .04) 99.14%, rgba(1, 82, 57, .04) 0);
+    font-size: 1.5em;
+}
+
+.widget>.measurement {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.widget .group-items {
+    margin-top: 10px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.widget .group-items .group-item {
+    width: 32px;
+    text-align: center;
+}
+
+.group-item__name {
+    font-size: .7em;
+    text-align: center;
+}
+
+.group-item__value {
+    padding: 8px;
+    border-radius: 12px;
+    background: #e6ece9;
+    font-size: 14px;
+    display: inline-block;
+}
+
+.widget.widget--table {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.table-item>.measurement {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.measurement-name {
+    font-size: .75em;
+}
+
+.measurement-value {
+    padding: 12px;
+    border-radius: 12px;
+    background: #e6ece9;
+    font-size: 20px;
+}
+
+.measurement-description {
+    font-size: .8em;
+    margin-top: 6px;
+}
+
+/* описание коректности по влажности */
+
+.measurement-description {
+    font-size: 0.8em;
+    margin-top: 6px;
+    color: #6b6b6b;
+}
+
+
+.soft-info {
+    width: 400px;
+    font-size: 18px;
+    background: linear-gradient(180deg, rgba(1, 82, 57, .03), rgba(1, 82, 57, .04) 99.14%, rgba(1, 82, 57, .04) 0);
+    border-radius: 16px;
+    display: none;
+}
+
+.soft-info.visible {
+    display: block;
+}
+
+.soft-name {
+    color: #6f6f6f;
+    font-size: 16px;
+    padding: 6px;
+}
+
+.soft-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 26px;
+}
+
+.soft-value {
+    padding: 6px;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.soft-value.green {
+    background: #c2e6be;
+    color: #3d9232;
+}
+
+.soft-value.yellow {
+    background: #f7f1c5;
+    color: #867f48;
+}
+
+.soft-value.red {
+    background: #f7c5c5;
+    color: #674949;
+}
+
+/* блок с кнопкой */
+.header-exit {
+    margin-right: 20px;
+}
+
+/*  кнопка закоытия */
+.header-exit {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.exit-button {
+    padding: 8px 14px;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #3d9232, #36802c);
+    color: white;
+    cursor: pointer;
+}
+
+.exit-button:hover {
+    background: linear-gradient(180deg, #ff6666, #d44c4c);
+}
+
+/* универсально: никогда не растягивать IMG по высоте */
+img {
+    height: auto;
+    max-width: 100%;
+}
+
+/* для фавикон/лого всегда сохраняем пропорции */
+img.logo {
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* шапка (минимальная вёрстка, не конфликтует с существующей) */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .5rem .75rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.topbar__left {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.logo {
+    height: 40px;
+    width: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.app-title {
+    font-weight: 600;
+}
+
+.btn {
+    cursor: pointer;
+    border: 0;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+}
+
+.btn-danger {
+    background: #dc2626;
+    color: #fff;
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}

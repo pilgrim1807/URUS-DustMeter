@@ -1,0 +1,79 @@
+project_name: urus-dustmeter
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: urus-dustmeter
+    main: ./main.go
+    binary: urus-dustmeter
+    env:
+      - CGO_ENABLED=1
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+
+archives:
+  - format: tar.gz
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - assets/**
+  - id: windows
+    format: zip
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - assets/**
+
+nfpms:
+  - id: urus-dustmeter
+    package_name: urus-dustmeter
+    maintainer: "URUS Team <support@urus.city>"
+    description: "URUS DustMeter — мониторинг PM2.5, PM10, влажности и температуры"
+    license: "MIT"
+    formats:
+      - deb
+      - rpm
+    bindir: /usr/local/bin
+    contents:
+      - src: ./assets/*
+        dst: /usr/share/urus-dustmeter/
+
+dockers:
+  - image_templates:
+      - "ghcr.io/uruscity/urus-dustmeter:{{ .Version }}"
+      - "ghcr.io/uruscity/urus-dustmeter:latest"
+    dockerfile: ./Dockerfile
+    use: buildx
+    build_flag_templates:
+      - "--platform=linux/amd64"
+
+brews:
+  - name: urus-dustmeter
+    homepage: "https://urus.city"
+    description: "URUS DustMeter desktop app"
+    repository:
+      owner: uruscity
+      name: homebrew-tap
+    commit_author:
+      name: "URUS Bot"
+      email: "bot@urus.city"
+
+release:
+  github:
+    owner: uruscity
+    name: urus-dustmeter
+    draft: false
+    prerelease: false

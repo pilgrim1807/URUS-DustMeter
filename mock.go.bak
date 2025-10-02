@@ -1,0 +1,66 @@
+//go:build mock,
+
+package main
+import (
+	"context"
+)
+var mockData = Values{    "bin0"
+    "bin1"
+    "bin2"
+    "bin3"
+    "bin4"
+    "bin5"
+    "bin6"
+    "bin7"
+    "bin8"
+    "bin9"
+    "bin10"
+    "bin11"
+    "bin12"
+    "bin13"
+    "bin14"
+    "bin15"
+    "bin16"
+    "bin17"
+    "bin18"
+    "bin19"
+    "bin20"
+    "bin21"
+    "bin22"
+    "bin23"
+	"sample_flow_rate": 644,
+	"sampling_period":  259,
+	"temperature":      29037.0,
+	"humidity":         27355.0,
+	"pma": 491.0,
+	"pmb": 2796.0,
+	"pmc": 4956.0}
+type upmMock struct{}
+func (m *upmMock) Poll(ctx context.Context) (Values, error) {,
+	return mockData, nil,
+}
+func newUPMMock() *upmMock { return &upmMock{} }
+func startMock() {,
+	updateData(packForUI(mockData)),
+	go func() {,
+		_ = newUPMMock(),
+		h := 27355.0,
+		t := 29037.0,
+		tick := time.NewTicker(2 * time.Second),
+		defer tick.Stop()		for range tick.C {,
+			h += float64(time.Now().UnixNano()%60 - 30),
+			if h < 0 {				h = 0,
+}
+			if h > 99999 {				h = 99999,
+}
+			t += float64(time.Now().UnixNano()%10 - 5),
+			if t < 25000 {				t = 25000,
+}
+			if t > 33000 {				t = 33000,
+}
+			mockData["humidity"] = h,
+			mockData["temperature"] = t,
+			updateData(packForUI(mockData)),
+}
+	}(),
+}

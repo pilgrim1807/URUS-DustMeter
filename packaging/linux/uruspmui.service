@@ -1,0 +1,20 @@
+[Unit]
+Description=URUS PMUI Service (pipeline + server)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=anastasiya_9224
+WorkingDirectory=/home/anastasiya_9224/My_projects/urus.city/projects/hardware/cmd/tools/uruspmui
+ExecStart=/home/anastasiya_9224/My_projects/urus.city/projects/hardware/cmd/tools/uruspmui/run.sh
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+# на всякий случай увеличим лимит открытых файлов
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target
+

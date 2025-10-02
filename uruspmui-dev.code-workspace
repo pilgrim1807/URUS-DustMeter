@@ -1,0 +1,147 @@
+{
+    "folders": [
+        {
+            "path": "/home/anastasiya_9224/My_projects/urus.city/projects/hardware/cmd/tools/uruspmui"
+        }
+    ],
+    "settings": {
+        "go.useLanguageServer": true,
+        "go.toolsEnvVars": {
+            "GOWORK": "off"
+        },
+        "gopls": {
+            "staticcheck": true,
+            "expandWorkspaceToModule": false,
+            "directoryFilters": [
+                "+."
+            ],
+            "buildFlags": [
+                "-tags=dev"
+            ]
+        },
+        "go.buildFlags": [
+            "-tags=dev"
+        ],
+        "go.testFlags": [
+            "-tags=dev"
+        ],
+        "files.exclude": {
+            "**/vendor": true
+        },
+        "search.exclude": {
+            "**/vendor": true
+        },
+        "cSpell.language": "en,ru",
+        "cSpell.dictionaries": [
+            "ru"
+        ],
+        "cSpell.ignorePaths": [
+            "vendor",
+            "go.sum",
+            "go.mod"
+        ]
+    },
+    "extensions": {
+        "recommendations": [
+            "golang.go",
+            "streetsidesoftware.code-spell-checker",
+            "streetsidesoftware.code-spell-checker-russian"
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "go: build (dev)",
+                "type": "shell",
+                "command": "go",
+                "args": [
+                    "build",
+                    "-tags=dev",
+                    "."
+                ],
+                "problemMatcher": "$go"
+            },
+            {
+                "label": "go: run (dev)",
+                "type": "shell",
+                "command": "go",
+                "args": [
+                    "run",
+                    "-tags=dev",
+                    "."
+                ],
+                "problemMatcher": "$go"
+            },
+            {
+                "label": "go: run (dev, mock)",
+                "type": "shell",
+                "command": "go",
+                "args": [
+                    "run",
+                    "-tags=dev",
+                    ".",
+                    "-mock"
+                ],
+                "problemMatcher": "$go"
+            },
+            {
+                "label": "go: test (dev)",
+                "type": "shell",
+                "command": "go",
+                "args": [
+                    "test",
+                    "-tags=dev",
+                    "./..."
+                ],
+                "problemMatcher": "$go-test"
+            },
+            {
+                "label": "go: clean caches",
+                "type": "shell",
+                "command": "bash",
+                "args": [
+                    "-lc",
+                    "go clean -cache -testcache -modcache"
+                ]
+            }
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Debug (dev)",
+                "type": "go",
+                "request": "launch",
+                "mode": "auto",
+                "program": "${workspaceFolder}",
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "GOWORK": "off"
+                },
+                "buildFlags": [
+                    "-tags=dev"
+                ],
+                "args": []
+            },
+            {
+                "name": "Debug (dev, mock)",
+                "type": "go",
+                "request": "launch",
+                "mode": "auto",
+                "program": "${workspaceFolder}",
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "GOWORK": "off"
+                },
+                "buildFlags": [
+                    "-tags=dev"
+                ],
+                "args": [
+                    "-mock"
+                ]
+            }
+        ]
+    }
+}

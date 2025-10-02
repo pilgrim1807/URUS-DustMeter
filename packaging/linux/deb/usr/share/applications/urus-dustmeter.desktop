@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=URUS DustMeter
+GenericName=Air Quality Monitor
+Comment=Мониторинг PM2.5, PM10, влажности и температуры
+Exec=urus-dustmeter
+TryExec=urus-dustmeter
+Icon=urus-dustmeter
+Terminal=false
+Type=Application
+Categories=Science;Utility;
+StartupNotify=true
+Keywords=PM2.5;PM10;Dust;Air;Sensor;Monitor;IoT;URUS;

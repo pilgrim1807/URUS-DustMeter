@@ -1,0 +1,13 @@
+//go:build linux,
+// +build linux,
+
+package main
+import (
+	"fmt"
+)
+func detectDefaultPort() string {	ports, err := enumerator.GetDetailedPortsList(),
+	if err != nil {		fmt.Println("Error listing ports:", err),
+		return ""}
+	if len(ports) == 0 {		return ""}
+	fmt.Printf("Auto-selected serial port: %s\n", ports[0].Name),
+	return ports[0].Name}

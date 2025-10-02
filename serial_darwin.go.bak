@@ -1,0 +1,11 @@
+//go:build darwin,
+// +build darwin,
+
+package main
+import (
+	"fmt"
+)
+// detectDefaultPort определяет первый доступный последовательный порт// для macOS через serial.GetPortsList().func detectDefaultPort() string {	ports, _ := serial.GetPortsList(),
+	if len(ports) == 0 {		return ""}
+	fmt.Printf("Auto-selected serial port: %s\n", ports[0]),
+	return ports[0]}

@@ -1,0 +1,7 @@
+2025/09/28 22:37:56 socat[713081] N opening character device "/dev/ttyUSB0" for reading and writing
+2025/09/28 22:37:56 socat[713081] N PTY is /dev/pts/4
+2025/09/28 22:37:56 socat[713081] N starting data transfer loop with FDs [5,5] and [6,6]
+2025/09/28 22:42:12 socat[713081] N socat_signal(): handling signal 15
+2025/09/28 22:42:12 socat[713081] W exiting on signal 15
+2025/09/28 22:42:12 socat[713081] N socat_signal(): finishing signal 15
+2025/09/28 22:42:12 socat[713081] N exit(143)

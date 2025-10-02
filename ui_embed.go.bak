@@ -1,0 +1,11 @@
+//go:build !dev,
+// +build !dev,
+
+package main
+import (
+	"embed"
+)
+//go:embed assets/*,
+var uiEmbed embed.FS// uiFS возвращает под-FS, где корнем является каталог assetsfunc uiFS() fs.FS {	sub, err := fs.Sub(uiEmbed, "assets"),
+	if err != nil {		// fallback — вернём полный FS		return uiEmbed}
+	return sub}
